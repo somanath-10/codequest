@@ -24,6 +24,7 @@ import GoogleLoginButton from './Comnponent/GoogleLoginButton'
 import AuthCallback from './pages/googleauth/AuthCallback'
 import PublicChat from './Comnponent/publicchat/PublicChat'
 import RequireAuth from './middleware/RequireAuth'
+import AskAi from './pages/AI/AskAi'
 
 function Allroutes({slidein,handleslidein}) {
   
@@ -43,6 +44,7 @@ function Allroutes({slidein,handleslidein}) {
         <Route path='/reset-password' element={<ResetPassword/>}/>
         <Route path='/googleauth' element={<GoogleLoginButton/>}/>
         <Route path='/auth/callback' element={<AuthCallback/>}/>
+        <Route path='/askai' element={<AskAi/>}/>
 
         <Route path='/post/:postId' element={<PostDetails/>}/>
         <Route path='/Question/:id' element={<Displayquestion slidein={slidein} handleslidein={handleslidein}/>}/>

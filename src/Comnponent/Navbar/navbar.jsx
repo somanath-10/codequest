@@ -46,6 +46,9 @@ function Navbar({ handleslidein }) {
                     <Link to="/" className="nav-item nav-btn res-nav">
                         For Teams
                     </Link>
+                    <Link to="/askai" className="nav-item nav-btn res-nav">
+                        Ask AI
+                    </Link>
                     <form><input type="text" placeholder='Search...' />
                         <img src={search} alt="search" width='18' className='search-icon' />
                     </form>
