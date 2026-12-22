@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 
 const RazorpayComponent = ({ amount = 300, planName = "Bronze", user }) => {
     const navigate = useNavigate();
+    const token = JSON.parse(localStorage.getItem("Profile"))?.token;
     function loadScript(src) {
     return new Promise((resolve) => {
         const script = document.createElement("script");
@@ -34,8 +35,8 @@ const RazorpayComponent = ({ amount = 300, planName = "Bronze", user }) => {
       // 1. Call backend to create an order
       const res = await fetch("https://codequest-backend-9dso.onrender.com/payment/subscribe", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({id:user.id,plan: planName}),
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({plan: planName}),
       });
 
       const data = await res.json();
@@ -49,27 +50,21 @@ const RazorpayComponent = ({ amount = 300, planName = "Bronze", user }) => {
 
 
       const options = {
-        key: "rzp_test_egyDDk9Tqh3qvA",
+        key: data.key,
         amount: orderAmount,
         currency: "INR",
         name: "Over Flow",
         description: `${planName} Plan Subscription`,
         order_id: order_id,
         handler: async function (response) {
-            console.log(response)
-            console.log(response.razorpay_order_id);
-            console.log(response.razorpay_payment_id)
-            console.log(response.razorpay_signature)
           // 3. Send payment info back to backend to verify
           const verifyRes = await fetch("https://codequest-backend-9dso.onrender.com/payment/verify", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
             body: JSON.stringify({
               razorpay_order_id: response.razorpay_order_id,
               razorpay_payment_id: response.razorpay_payment_id,
               razorpay_signature: response.razorpay_signature,
-              plan:planName,
-              id: user.id,
             }),
           });
           
