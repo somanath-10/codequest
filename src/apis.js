@@ -9,10 +9,15 @@ export const endpoints = {
 }
 
 
+export const authHeaders = () => ({
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${JSON.parse(localStorage.getItem("Profile"))?.token}`,
+});
+
 export const sendFriendRequest = async (fromUserId, toUserId) => {
   const res = await fetch(`${REACT_APP_BASE_URL}/friend/send-request`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders(),
     body: JSON.stringify({ fromUserId, toUserId }),
   });
   return res.json();
@@ -21,7 +26,7 @@ export const sendFriendRequest = async (fromUserId, toUserId) => {
 export const getFriendRequests = async (userId) => {
   const res = await fetch(`${REACT_APP_BASE_URL}/friend/requests`,{
     method:"POST",
-    headers:{"Content-type":"application/json"},
+    headers: authHeaders(),
     body:JSON.stringify({userId}),
   });
   return res.json();
@@ -30,7 +35,7 @@ export const getFriendRequests = async (userId) => {
 export const respondToRequest = async (fromUserId,toUserId) => {
   const res = await fetch(`${REACT_APP_BASE_URL}/friend/accept-request`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders(),
     body: JSON.stringify({fromUserId,toUserId }),
   });
   return res.json();
@@ -39,7 +44,7 @@ export const respondToRequest = async (fromUserId,toUserId) => {
 export const respondToRequest2 = async (fromUserId,toUserId) => {
   const res = await fetch(`${REACT_APP_BASE_URL}/friend/reject-request`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: authHeaders(),
     body: JSON.stringify({fromUserId,toUserId }),
   });
   return res.json();

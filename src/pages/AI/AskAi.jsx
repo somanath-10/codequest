@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios'; // Ensure axios is installed: npm install axios
+import API from '../../api';
 
 function AskAi() {
     const [question, setQuestion] = useState("");
@@ -21,13 +21,13 @@ function AskAi() {
 
         try {
             // Make sure your Node.js server is running on port 5000
-            const res = await axios.post('https://codequest-backend-9dso.onrender.com/questions/askgemini', { 
+            const res = await API.post('/questions/askgemini', { 
                 question: question 
             });
             setAnswer(res.data.answer);
         } catch (error) {
             console.error(error);
-            setAnswer("Error: Could not connect to backend.");
+            setAnswer(error.response?.status === 401 ? "Please sign in to use Ask AI." : "Error: Could not connect to backend.");
         }
         setLoading(false);
     };

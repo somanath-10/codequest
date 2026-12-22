@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { getFriendRequests, respondToRequest2 } from '../../apis'
+import { authHeaders, respondToRequest2 } from '../../apis'
 import { respondToRequest } from '../../apis';
 import { useNavigate } from 'react-router-dom';
 import Leftsidebar from '../../Comnponent/Leftsidebar/Leftsidebar';
@@ -15,7 +15,7 @@ function AcceptReq() {
         
           const res1 = await fetch(`https://codequest-backend-9dso.onrender.com/friend/requests`,{
             method:"POST",
-            headers:{"Content-type":"application/json"},
+            headers:authHeaders(),
             body:JSON.stringify({userId:userId}),
           });
           const data = await res1.json();
@@ -43,7 +43,7 @@ function AcceptReq() {
     const toUserId = currentuser?.existingUser?._id;
     const response = await respondToRequest(fromUserId,toUserId);
     console.log("responce of accept friend",response);
-    alert("friend request accepted");
+    alert(response.message);
     handlerequests(currentuser?.existingUser._id);
   }
 
@@ -52,7 +52,7 @@ function AcceptReq() {
 
     const responce = await respondToRequest2(fromUserId,toUserId);
     console.log("rejected a friend",responce);
-    alert("friend is rejected")
+    alert(responce.message)
     handlerequests(currentuser?.existingUser._id);
 
   }

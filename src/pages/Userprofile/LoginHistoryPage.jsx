@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import Leftsidebar from "../../Comnponent/Leftsidebar/Leftsidebar";
-import { endpoints } from "../../apis";
+import { authHeaders, endpoints } from "../../apis";
 
 const LoginHistoryPage = () => {
   const { LOGIN_HISTORY } = endpoints;
@@ -16,9 +16,7 @@ const LoginHistoryPage = () => {
         const token = JSON.parse(localStorage.getItem("Profile"));
         const response = await fetch(`${LOGIN_HISTORY}`, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: authHeaders(),
           body: JSON.stringify({
             token: token?.existingUser._id,
           }),

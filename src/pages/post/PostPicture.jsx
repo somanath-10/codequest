@@ -8,7 +8,8 @@ function PostPicture() {
   const [uploading, setUploading] = useState(false);
   const [uploadedImageUrl, setUploadedImageUrl] = useState("");
 
-  const token = JSON.parse(localStorage.getItem("Profile"))?.existingUser?._id;
+  const profile = JSON.parse(localStorage.getItem("Profile"));
+  const token = profile?.token;
   const navigate = useNavigate();
 
   const handleFileChange = (e) => {
@@ -39,7 +40,7 @@ function PostPicture() {
       const formData = new FormData();
       formData.append("postpicture", image);
       formData.append("caption", caption);
-      formData.append("userId", token);
+      formData.append("userId", profile?.existingUser?._id);
 
       const response = await fetch("https://codequest-backend-9dso.onrender.com/post/create", {
         headers: {

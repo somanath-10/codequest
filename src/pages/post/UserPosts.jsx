@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { authHeaders } from '../../apis';
 
 const UserPosts = () => {
   const [posts, setPosts] = useState([]);
@@ -40,6 +41,7 @@ const deletePost = async (postId) => {
   try {
     const res = await fetch(`https://codequest-backend-9dso.onrender.com/post/user/delete/${postId}`, {
       method: 'DELETE',
+      headers: authHeaders(),
     });
 
     const data = await res.json();
