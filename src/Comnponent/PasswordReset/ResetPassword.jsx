@@ -5,6 +5,7 @@ const ResetPassword = () => {
   const {RESET_PASSWORD} = endpoints;
   const {state} = useLocation();
   const email = state?.email;
+  const resetToken = state?.resetToken;
   const [newPassword, setNewPassword] = useState("");
   const [message, setMessage] = useState("");
     const navigate = useNavigate();
@@ -13,7 +14,7 @@ const ResetPassword = () => {
       const response = await fetch(`${RESET_PASSWORD}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, newPassword }),
+        body: JSON.stringify({ email, newPassword, resetToken }),
       });
 
       const data = await response.json();

@@ -22,10 +22,9 @@ const navigate = useNavigate();
       });
 
       const data = await response.json();
-      console.log(data)
       if(data.success){
         if(success!==false){
-            navigate("/reset-password", { state: { email } });
+            navigate("/reset-password", { state: { email, resetToken: data.resetToken } });
         }
         else{
               dispatch({type:"AUTH",data})
