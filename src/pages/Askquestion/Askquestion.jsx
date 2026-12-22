@@ -11,12 +11,12 @@ const Askquestion = () => {
     console.log("user in id",user)
     const [questiontitle, setquestiontitle] = useState("");
     const [questionbody, setquestionbody] = useState("");
-    const [questiontag, setquestiontags] = useState("")
+    const [questiontags, setquestiontags] = useState([])
     const handlesubmit = (e) => {
         e.preventDefault();
         if (user) {
-            if (questionbody && questiontitle && questiontag) {
-                dispatch(askquestion({questiontitle,questionbody,questiontag,userposted:user.existingUser.name},navigate))
+            if (questionbody && questiontitle && questiontags.length) {
+                dispatch(askquestion({questiontitle,questionbody,questiontags,userposted:user.existingUser.name},navigate))
 
             } else {
                 alert("Please enter all the fields")
@@ -61,7 +61,7 @@ const Askquestion = () => {
                             <h4>Tags</h4>
                             <p>Add up to 5 tags to descibe what your question is about</p>
                             <input type="text" id='ask-ques-tags' onChange={(e) => {
-                                setquestiontags(e.target.value.split(" "));
+                                setquestiontags(e.target.value.split(/[\s,]+/).filter(Boolean));
                             }}
                                 placeholder='e.g. (xml typescript wordpress'
                             />

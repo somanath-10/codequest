@@ -2,15 +2,15 @@ import React, { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { updateprofile } from '../../action/users'
 import './Userprofile.css'
-const Editprofileform = ({ currentuser, setswitch }) => {
-  const [name, setname] = useState(currentuser?.result?.name)
-  const [about, setabout] = useState(currentuser?.result?.about)
-  const [tags, settags] = useState([])
+const Editprofileform = ({ currentuser, currentprofile, setswitch }) => {
+  const [name, setname] = useState(currentprofile?.name || '')
+  const [about, setabout] = useState(currentprofile?.about || '')
+  const [tags, settags] = useState(currentprofile?.tags || [])
   const dispatch=useDispatch()
 
   const handlesubmit = (e) => {
     e.preventDefault()
-    if (tags[0] === '' || tags.length === 0) {
+    if (tags.length === 0) {
       alert("update tags field")
     }else{
       dispatch(updateprofile(currentuser?.existingUser._id,{name,about,tags}))
@@ -36,7 +36,8 @@ const Editprofileform = ({ currentuser, setswitch }) => {
           <input
             type="text"
             id="tags"
-            onChange={(e) => settags(e.target.value.split(" "))}
+            defaultValue={currentprofile?.tags?.join(" ")}
+            onChange={(e) => settags(e.target.value.split(" ").filter(Boolean))}
           />
         </label>
         <br />

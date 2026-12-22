@@ -87,7 +87,7 @@ if (!currentprofile) {
           )}
           <>
             {Switch ? (
-              <Editprofileform currentuser={currentuser} setswitch={setswitch} />
+              <Editprofileform currentuser={currentuser} currentprofile={currentprofile} setswitch={setswitch} />
             ) : (
               <Profilebio currentprofile={currentprofile} />
             )}
